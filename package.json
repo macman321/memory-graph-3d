@@ -1,0 +1,72 @@
+{
+  "name": "memory-graph-3d",
+  "version": "0.1.0",
+  "description": "Your AI's memory as a 3D map: a drop-in 3D memory graph for Supermemory. One custom element for any site, plus a small server route that keeps the API key private.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/memory-graph-3d.js",
+  "module": "./dist/memory-graph-3d.js",
+  "exports": {
+    ".": "./dist/memory-graph-3d.js",
+    "./server": "./src/server.js",
+    "./activity": "./src/activity.js",
+    "./react": "./src/react.js",
+    "./mock": "./src/mock.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node demo/server.mjs",
+    "test": "node --test test/",
+    "shots": "node scripts/shots.mjs",
+    "record": "node scripts/record-demo.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "d3-force-3d": "^3.0.8",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2"
+  },
+  "keywords": [
+    "supermemory",
+    "memory",
+    "memory-graph",
+    "knowledge-graph",
+    "3d",
+    "three.js",
+    "web-component",
+    "custom-element",
+    "ai-agents",
+    "agent-memory",
+    "openclaw",
+    "claude-code",
+    "visualization",
+    "force-graph"
+  ],
+  "author": "macman321",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/macman321/memory-graph-3d.git"
+  },
+  "homepage": "https://macman321.github.io/memory-graph-3d/",
+  "bugs": {
+    "url": "https://github.com/macman321/memory-graph-3d/issues"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "sideEffects": [
+    "./dist/memory-graph-3d.js"
+  ]
+}

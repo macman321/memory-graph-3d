@@ -1,0 +1,17 @@
+node_modules/
+shots/
+.DS_Store
+
+# Secrets and personal settings: never commit these
+.env
+.env.*
+!.env.example
+cloud/wrangler.jsonc
+cloud/.wrangler/
+cloud/.dev.vars
+
+# Built copies
+cloud/public/memory-graph-3d.js
+_site/
+docs/.frames/
+*.log

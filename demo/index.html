@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory Graph 3D</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff; color: #14171f;
+    display: flex; flex-direction: column;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    box-sizing: border-box;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; color: #636b78; font-size: 14px; }
+  memory-graph-3d { flex: 1; height: auto; min-height: 0; }
+  body.dark { background: #0a0d11; color: #fff; }
+  body.dark p { color: #9aa7b8; }
+</style>
+</head>
+<body>
+  <h1>Memory Graph</h1>
+  <p id="mode">Sample data</p>
+  <memory-graph-3d id="graph"></memory-graph-3d>
+  <script type="module" src="/dist/memory-graph-3d.js"></script>
+  <script type="module">
+    // ?size=small|medium|large|agents|empty  &theme=light|dark|auto  &legend=open
+    const q = new URLSearchParams(location.search);
+    const graph = document.getElementById("graph");
+    const theme = q.get("theme") ?? "light";
+    graph.setAttribute("theme", theme);
+    if (theme === "dark") document.body.classList.add("dark");
+    if (q.get("legend")) graph.setAttribute("legend", q.get("legend"));
+    // &signals=off  &spaces=name:count,name:count  &size=agents
+    if (q.get("signals")) graph.setAttribute("signals", q.get("signals"));
+    graph.setAttribute("activity-endpoint", "/api/activity");
+    const pass = new URLSearchParams();
+    for (const key of ["size", "spaces"]) if (q.get(key)) pass.set(key, q.get(key));
+    graph.setAttribute("endpoint", `/api/memory-graph${pass.size ? `?${pass}` : ""}`);
+    const mode = await fetch("/api/mode").then((r) => r.json()).catch(() => ({ live: false }));
+    document.getElementById("mode").textContent = mode.live
+      ? "Your Supermemory space, in 3D."
+      : "Sample data (placeholder). Start the demo with SUPERMEMORY_API_KEY to see your own graph.";
+    window.graph = graph;
+  </script>
+</body>
+</html>

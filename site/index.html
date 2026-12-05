@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d11">
+<meta name="description" content="Live demo of memory-graph-3d: a 3D memory graph for Supermemory, on sample data.">
+<meta property="og:title" content="memory-graph-3d: your AI memory as a 3D map">
+<meta property="og:description" content="A drop-in 3D memory graph for Supermemory. Live demo on sample data.">
+<meta property="og:image" content="https://raw.githubusercontent.com/macman321/memory-graph-3d/main/docs/hero.png">
+<title>memory-graph-3d: live demo</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <div class="name"><strong>memory-graph-3d</strong><span>Sample data. Nothing here is real memory.</span></div>
+    <nav aria-label="Demo">
+      <a href="?" data-view="agents">Seven agents</a>
+      <a href="?view=one" data-view="one">One space</a>
+      <a href="?view=big" data-view="big">27,000 nodes</a>
+      <a class="primary" href="https://github.com/macman321/memory-graph-3d">Get it on GitHub</a>
+    </nav>
+  </header>
+  <memory-graph-3d id="graph" theme="dark"></memory-graph-3d>
+  <script type="module" src="memory-graph-3d.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

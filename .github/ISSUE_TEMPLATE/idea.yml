@@ -1,0 +1,8 @@
+name: Idea or request
+description: Something the graph should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like, description: "And what you are trying to see or show with it." }
+    validations: { required: true }

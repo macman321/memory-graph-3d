@@ -1,0 +1,22 @@
+name: Something is not working
+description: The graph does not load, looks wrong, or is slow
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your Supermemory API key or real memory text here.** Issues are public.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected, what you saw instead. A screenshot of sample data helps." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, placeholder: "Safari on iPad, Chrome on Windows, ..." }
+    validations: { required: true }
+  - type: input
+    id: size
+    attributes: { label: Rough graph size, placeholder: "about 5,000 nodes in 2 namespaces" }
+  - type: input
+    id: host
+    attributes: { label: Where the server route runs, placeholder: "Next.js on Vercel, Express, Cloudflare Worker, the local demo, ..." }

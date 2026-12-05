@@ -1,0 +1,9 @@
+:root { color-scheme: dark; }
+html, body { height: 100%; margin: 0; background: #0a0d11; overscroll-behavior: none; }
+body.light { background: #ffffff; }
+body {
+  box-sizing: border-box;
+  /* Keep clear of the iPad's rounded corners, home bar and camera. */
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+memory-graph-3d { height: 100%; }
