@@ -66,7 +66,8 @@ npm run dev               # opens on http://localhost:4173
 This repository is also an OpenClaw skill. Install it, then ask your agent "show me my memory map":
 
 ```sh
-openclaw skills install git:macman321/memory-graph-3d
+openclaw skills install @macman321/memory-graph-3d        # from ClawHub
+openclaw skills install git:macman321/memory-graph-3d     # or straight from this repository
 ```
 
 The agent starts the map on your own machine (`127.0.0.1` only) with your Supermemory key from the environment
