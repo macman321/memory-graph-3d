@@ -1,6 +1,6 @@
 {
   "name": "memory-graph-3d",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add a 3D Supermemory memory graph to any site: one custom element plus a small server route that keeps the API key private.",
   "license": "MIT",
   "keywords": [

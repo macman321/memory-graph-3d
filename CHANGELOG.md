@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- OpenClaw skill: `openclaw skills install git:macman321/memory-graph-3d`, then ask your agent to show your memory map.
+  It runs the viewer on your own machine only and never prints or stores the key.
+
 ## 0.1.0
 
 First public release.

@@ -25,4 +25,8 @@ await copyFile("src/activity.js", `${assets}/memory-graph-activity.js`);
 // The Cloudflare site serves the same file.
 await mkdir("cloud/public", { recursive: true });
 await copyFile("dist/memory-graph-3d.js", "cloud/public/memory-graph-3d.js");
+// The OpenClaw skill is written once in openclaw-skill/. A copy at the repository root lets
+// `openclaw skills install git:macman321/memory-graph-3d` work.
+await copyFile("openclaw-skill/SKILL.md", "SKILL.md");
+await copyFile("openclaw-skill/scripts/memory-map.sh", "scripts/memory-map.sh");
 console.log("built dist/ and skill assets");

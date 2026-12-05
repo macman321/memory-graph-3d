@@ -61,7 +61,20 @@ npm run dev               # opens on http://localhost:4173
 - Use a normal, full-access Supermemory key: a scoped key cannot read the graph endpoint.
 - List several namespaces separated by commas to see one lobe each.
 
-### Using OpenClaw, or several agents?
+### Using OpenClaw? Let your agent open it
+
+This repository is also an OpenClaw skill. Install it, then ask your agent "show me my memory map":
+
+```sh
+openclaw skills install git:macman321/memory-graph-3d
+```
+
+The agent starts the map on your own machine (`127.0.0.1` only) with your Supermemory key from the environment
+(`SUPERMEMORY_API_KEY`, or `skills.entries.memory-graph-3d.apiKey` in `openclaw.json`) and gives you the address.
+It installs no packages. The skill itself is two small files you can read first:
+[`openclaw-skill/`](openclaw-skill).
+
+### Several agents by hand
 
 If your agents save to Supermemory, each agent's namespace (container tag) is a lobe. Put them all in `.env`:
 
@@ -75,7 +88,7 @@ about a minute; a running count shows progress.
 ## Add it to your own site
 
 1. **Copy one file** into your site's static folder: [`dist/memory-graph-3d.js`](dist/memory-graph-3d.js).
-   Or load it from a CDN: `https://cdn.jsdelivr.net/gh/macman321/memory-graph-3d@v0.1.0/dist/memory-graph-3d.js`.
+   Or load it from a CDN: `https://cdn.jsdelivr.net/gh/macman321/memory-graph-3d@v0.1.1/dist/memory-graph-3d.js`.
    Or `npm install github:macman321/memory-graph-3d`.
 
 2. **Add a server route** that holds the key and checks who is signed in. Next.js shown; Express, Cloudflare
