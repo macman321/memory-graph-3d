@@ -25,7 +25,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node demo/server.mjs",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "shots": "node scripts/shots.mjs",
     "record": "node scripts/record-demo.mjs",
     "prepublishOnly": "npm run build && npm test"
