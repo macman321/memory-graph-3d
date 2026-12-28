@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Security: fixes from the skills.sh Snyk audit. The skill helper's cleanup of a half-downloaded viewer folder now
+  refuses an empty path, a path with `..`, or anything outside the cache folder (no bare `rm -rf` on a variable).
+
 ## 0.1.1
 
 - OpenClaw skill: `openclaw skills install git:macman321/memory-graph-3d`, then ask your agent to show your memory map.
